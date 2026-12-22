@@ -404,6 +404,7 @@ namespace Gladia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.AudioToLlmListDTO))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Gladia.AudioToLlmDTO>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.DisplayModeDTO))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.PiiRedactionDTO))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.DiarizationDTO))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.TranscriptionResultDTO))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gladia.PreRecordedResponse))]

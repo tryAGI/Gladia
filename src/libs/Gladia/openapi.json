@@ -154,7 +154,7 @@
             "description": "Filter items relevant to a specific date in ISO format (YYYY-MM-DD).",
             "schema": {
               "format": "date-time",
-              "example": "2026-12-18",
+              "example": "2026-12-22",
               "type": "string"
             }
           },
@@ -532,7 +532,7 @@
             "description": "Filter items relevant to a specific date in ISO format (YYYY-MM-DD).",
             "schema": {
               "format": "date-time",
-              "example": "2026-12-18",
+              "example": "2026-12-22",
               "type": "string"
             }
           },
@@ -1520,7 +1520,7 @@
             "description": "Filter items relevant to a specific date in ISO format (YYYY-MM-DD).",
             "schema": {
               "format": "date-time",
-              "example": "2026-12-18",
+              "example": "2026-12-22",
               "type": "string"
             }
           },
@@ -1730,7 +1730,7 @@
             "description": "Filter items relevant to a specific date in ISO format (YYYY-MM-DD).",
             "schema": {
               "format": "date-time",
-              "example": "2026-12-18",
+              "example": "2026-12-22",
               "type": "string"
             }
           },
@@ -4144,6 +4144,45 @@
           "results"
         ]
       },
+      "PiiRedactionDTO": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "The audio intelligence model succeeded to get a valid output"
+          },
+          "is_empty": {
+            "type": "boolean",
+            "description": "The audio intelligence model returned an empty value"
+          },
+          "exec_time": {
+            "type": "number",
+            "description": "Time audio intelligence model took to complete the task"
+          },
+          "error": {
+            "description": "`null` if `success` is `true`. Contains the error details of the failed model",
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AddonErrorDTO"
+              }
+            ]
+          },
+          "results": {
+            "type": "string",
+            "description": "Always `null`: when `success` is `true`, the redacted text is in `transcription`",
+            "nullable": true
+          }
+        },
+        "required": [
+          "success",
+          "is_empty",
+          "exec_time",
+          "error",
+          "results"
+        ]
+      },
       "DiarizationDTO": {
         "type": "object",
         "properties": {
@@ -4266,6 +4305,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/DisplayModeDTO"
+              }
+            ]
+          },
+          "pii_redaction": {
+            "description": "If `pii_redaction` has been enabled, whether the redaction succeeded. When `success` is `false`, `transcription` holds the text unredacted",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PiiRedactionDTO"
               }
             ]
           },

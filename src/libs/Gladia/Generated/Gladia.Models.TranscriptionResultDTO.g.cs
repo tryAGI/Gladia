@@ -70,6 +70,12 @@ namespace Gladia
         public global::Gladia.DisplayModeDTO? DisplayMode { get; set; }
 
         /// <summary>
+        /// If `pii_redaction` has been enabled, whether the redaction succeeded. When `success` is `false`, `transcription` holds the text unredacted
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pii_redaction")]
+        public global::Gladia.PiiRedactionDTO? PiiRedaction { get; set; }
+
+        /// <summary>
         /// If `diarization` has been requested and an error has occurred, the result will appear here
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("diarization")]
@@ -111,6 +117,9 @@ namespace Gladia
         /// <param name="displayMode">
         /// If `display_mode` has been enabled, the output will be reordered, creating new utterances when speakers overlapped
         /// </param>
+        /// <param name="piiRedaction">
+        /// If `pii_redaction` has been enabled, whether the redaction succeeded. When `success` is `false`, `transcription` holds the text unredacted
+        /// </param>
         /// <param name="diarization">
         /// If `diarization` has been requested and an error has occurred, the result will appear here
         /// </param>
@@ -127,6 +136,7 @@ namespace Gladia
             global::Gladia.SentimentAnalysisDTO? sentimentAnalysis,
             global::Gladia.AudioToLlmListDTO? audioToLlm,
             global::Gladia.DisplayModeDTO? displayMode,
+            global::Gladia.PiiRedactionDTO? piiRedaction,
             global::Gladia.DiarizationDTO? diarization)
         {
             this.Metadata = metadata ?? throw new global::System.ArgumentNullException(nameof(metadata));
@@ -138,6 +148,7 @@ namespace Gladia
             this.SentimentAnalysis = sentimentAnalysis;
             this.AudioToLlm = audioToLlm;
             this.DisplayMode = displayMode;
+            this.PiiRedaction = piiRedaction;
             this.Diarization = diarization;
         }
 
